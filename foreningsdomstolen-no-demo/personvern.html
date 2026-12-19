@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personvern – Foreningsdomstolen AS</title>
+  <meta name="description" content="Personvernerklæring for Foreningsdomstolen AS.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap">
+  <style>
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  max-width: 100%;
+  overflow-x: clip;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg, picture { max-width: 100%; display: block; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+h1, h2, h3, h4 { margin: 0 0 0.7rem; line-height: 1.16; overflow-wrap: break-word; }
+p { margin: 0 0 1rem; overflow-wrap: break-word; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+/* Tastatur- og TV-fjernkontrollfokus */
+:focus-visible {
+  outline: 3px solid var(--focus-ring, var(--accent));
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent);
+  color: var(--accent-ink, #ffffff);
+  font-weight: 700;
+  border-radius: 8px;
+}
+.skip-link:focus { left: 1rem; }
+
+/* Demo-topplinje */
+.demo-strip {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  padding: 0.55rem 1rem;
+  text-align: center;
+  background: var(--strip-bg, #090d16);
+  color: var(--strip-fg, #e2e8f0);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.demo-strip strong { color: #ffffff; }
+.demo-strip a {
+  display: inline-block;
+  margin-left: 0.45rem;
+  text-decoration: underline;
+  font-weight: 600;
+  color: var(--strip-link, #fbbf24);
+}
+
+/* Minimum 44x44px berøringsmål på mobil/pad/TV */
+.tap-target, .btn, .nav-link, .menu-toggle, summary {
+  min-height: 44px;
+}
+.menu-toggle {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  border: 1.5px solid currentColor;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.mobile-nav {
+  display: none;
+  padding: 1rem 1.25rem 1.5rem;
+}
+.mobile-nav.is-open {
+  display: grid;
+  gap: 0.5rem;
+}
+.mobile-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* Felles skjema- og underside-stiler som bruker hver mals tokens */
+.form-card {
+  background: var(--surface-card);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 16px);
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.form-field { display: flex; flex-direction: column; gap: 0.35rem; }
+.form-field.full { grid-column: 1 / -1; }
+.form-field label { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+.form-field input,
+.form-field textarea,
+.form-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm, 8px);
+  border: 1.5px solid var(--border-strong, var(--border));
+  background: var(--input-bg, #ffffff);
+  color: var(--input-ink, #0f172a);
+  font-size: 16px;
+}
+.form-field textarea { min-height: 120px; resize: vertical; }
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.form-feedback {
+  display: none;
+  margin-top: 1rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--ink);
+  border: 1.5px solid var(--accent);
+  font-weight: 600;
+}
+.form-feedback.is-visible { display: block; }
+
+.subpage-hero {
+  padding: clamp(2.5rem, 5vw, 4.25rem) 0;
+  background: var(--subhero-bg, var(--hero-bg));
+  color: var(--subhero-ink, var(--hero-ink));
+  border-bottom: 1px solid var(--border);
+}
+.subpage-hero p {
+  max-width: 64ch;
+  color: var(--subhero-muted, var(--hero-muted));
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+}
+.prose-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 16px);
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+  max-width: 860px;
+}
+.prose-card h2 { font-size: clamp(1.25rem, 2vw, 1.55rem); margin-top: 1.6rem; }
+.prose-card h2:first-child { margin-top: 0; }
+.prose-card p, .prose-card li { color: var(--muted); }
+.prose-card ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 1rem; display: grid; gap: 0.4rem; }
+
+.contact-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+.info-stack { display: grid; gap: 1rem; }
+.info-tile {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 12px);
+  padding: 1.2rem 1.35rem;
+}
+.info-tile strong { display: block; margin-bottom: 0.25rem; color: var(--ink); }
+.info-tile span, .info-tile a { color: var(--muted); font-size: 0.95rem; }
+
+/* TV (1920x1080+): skalerbar lesbar typografi >= 18px og sentrert beholder */
+@media (min-width: 1800px) {
+  html { font-size: 112.5%; }
+}
+
+/* Pad (<= 1080px) */
+@media (max-width: 1080px) {
+  .contact-split { grid-template-columns: 1fr; }
+}
+
+/* Mobil (<= 768px) */
+@media (max-width: 768px) {
+  .desktop-nav, .header-cta-desktop { display: none !important; }
+  .menu-toggle { display: inline-flex !important; }
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root {
+  --rg-violet: #6D28D9;
+  --rg-violet-dark: #5B21B6;
+  --rg-lavender: #F5F3FF;
+  --rg-graphite: #111827;
+  --accent: #6D28D9;
+  --accent-ink: #FFFFFF;
+  --focus-ring: #6D28D9;
+  --strip-bg: #111827;
+  --strip-fg: #E5E7EB;
+  --strip-link: #C4B5FD;
+  --hero-bg: #F9FAFB;
+  --hero-ink: #111827;
+  --hero-muted: #4B5563;
+  --surface-card: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --border: #E5E7EB;
+  --border-strong: #D1D5DB;
+  --tint: #F5F3FF;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+}
+body.tpl-regnskap {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #F9FAFB;
+  color: var(--ink);
+}
+.tpl-regnskap h1, .tpl-regnskap h2, .tpl-regnskap h3 {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+.rg-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.rg-wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
+.rg-header {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(255, 255, 255, 0.96); color: #111827;
+  border-bottom: 1px solid #E5E7EB;
+}
+.rg-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 76px; }
+.rg-brand { display: inline-flex; align-items: center; gap: 0.7rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.06rem; }
+.rg-logo-sq { width: 36px; height: 36px; border-radius: 10px; background: #6D28D9; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 600; }
+.rg-nav { display: flex; align-items: center; gap: 1.5rem; font-size: 0.93rem; font-weight: 600; }
+.rg-nav a { display: inline-flex; align-items: center; color: #374151; }
+.rg-nav a:hover, .rg-nav a.active { color: #6D28D9; }
+.rg-btn-violet {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+  background: #6D28D9; color: #FFFFFF; font-weight: 600; padding: 0.8rem 1.45rem;
+  border-radius: 999px; border: 2px solid #6D28D9;
+}
+.rg-btn-violet:hover { background: #5B21B6; border-color: #5B21B6; }
+.rg-btn-soft {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+  background: #FFFFFF; color: #111827; font-weight: 600; padding: 0.8rem 1.45rem;
+  border-radius: 999px; border: 1.5px solid #D1D5DB;
+}
+
+/* Sentrert typografi-hero over bredt bilde */
+.rg-hero { padding: clamp(3rem, 6vw, 5rem) 0 clamp(2.5rem, 5vw, 4rem); text-align: center; }
+.rg-pill {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  background: #F5F3FF; color: #5B21B6; border: 1px solid #DDD6FE;
+  padding: 0.36rem 0.9rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 1.2rem;
+}
+.rg-hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.7rem); max-width: 22ch; margin: 0 auto 1.1rem; }
+.rg-hero-lead { color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.15rem); max-width: 60ch; margin: 0 auto 1.8rem; }
+.rg-hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; margin-bottom: 2.5rem; }
+.rg-wide-visual { border-radius: 22px; overflow: hidden; border: 1px solid #E5E7EB; box-shadow: 0 24px 60px rgba(17, 24, 39, 0.1); }
+.rg-wide-visual img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+
+/* Tall-highlight i JetBrains Mono */
+.rg-metrics-bar {
+  margin-top: 1.75rem;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; text-align: left;
+}
+.rg-metric { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 1.3rem 1.45rem; }
+.rg-metric-code { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #5B21B6; font-weight: 600; margin-bottom: 0.35rem; }
+.rg-metric strong { display: block; font-size: 1.12rem; color: #111827; margin-bottom: 0.2rem; }
+.rg-metric span { color: var(--muted); font-size: 0.9rem; }
+
+/* Bento-grid tjenester */
+.rg-section { padding: clamp(3rem, 6vw, 5rem) 0; }
+.rg-head { max-width: 720px; margin-bottom: 2.25rem; }
+.rg-head h2 { font-size: clamp(1.75rem, 3.1vw, 2.5rem); }
+.rg-head p { color: var(--muted); }
+
+.rg-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.35rem; }
+.rg-bento-wide { grid-column: span 7; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; }
+.rg-bento-wide img { width: 100%; height: 100%; min-height: 240px; object-fit: cover; }
+.rg-bento-dark { grid-column: span 5; background: #111827; color: #F9FAFB; border-radius: 20px; padding: 1.85rem; display: flex; flex-direction: column; justify-content: space-between; }
+.rg-bento-dark p { color: #D1D5DB; }
+.rg-bento-half { grid-column: span 6; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+.rg-bento-half img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.rg-bento-pad { padding: 1.65rem; }
+.rg-bento-pad h3 { font-size: 1.24rem; }
+.rg-bento-pad p { color: var(--muted); font-size: 0.94rem; }
+.rg-bento-list { display: grid; gap: 0.38rem; margin-top: 0.8rem; font-size: 0.89rem; color: #374151; }
+.rg-bento-dark .rg-bento-list { color: #E5E7EB; }
+.rg-bento-list li::before { content: "+ "; color: #6D28D9; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+.rg-bento-dark .rg-bento-list li::before { color: #C4B5FD; }
+
+.rg-steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
+.rg-step-card { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 1.6rem; }
+.rg-step-card .rg-mono { color: #5B21B6; font-size: 0.82rem; font-weight: 600; display: block; margin-bottom: 0.5rem; }
+.rg-step-card p { color: var(--muted); font-size: 0.93rem; margin: 0; }
+
+.rg-cta-box {
+  background: linear-gradient(135deg, #5B21B6 0%, #111827 100%);
+  color: #FFFFFF; border-radius: 22px; padding: clamp(2rem, 4.5vw, 3.5rem);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
+}
+.rg-cta-box p { color: #E9D5FF; max-width: 54ch; margin: 0; }
+.rg-btn-white { display: inline-flex; align-items: center; justify-content: center; background: #FFFFFF; color: #111827; font-weight: 700; padding: 0.85rem 1.55rem; border-radius: 999px; }
+
+.rg-footer { background: #111827; color: #D1D5DB; padding: 3rem 0 2rem; margin-top: 2rem; }
+.rg-footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+.rg-footer h3 { color: #FFFFFF; font-size: 1rem; margin-bottom: 0.8rem; }
+.rg-footer-links { display: grid; gap: 0.45rem; font-size: 0.92rem; }
+.rg-footer-links a { display: inline-flex; align-items: center; min-height: 36px; }
+.rg-footer-links a:hover { color: #C4B5FD; }
+.rg-footer-end { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 1.2rem; font-size: 0.86rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+.tpl-regnskap .mobile-nav { background: #FFFFFF; color: #111827; border-top: 1px solid #E5E7EB; }
+
+@media (max-width: 1080px) {
+  .rg-bento-wide, .rg-bento-dark, .rg-bento-half { grid-column: span 12; }
+  .rg-bento-wide { grid-template-columns: 1fr; }
+  .rg-steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .rg-wide-visual img { aspect-ratio: 16 / 10; }
+  .rg-metrics-bar, .rg-steps-grid, .rg-footer-grid { grid-template-columns: 1fr; }
+}
+  </style>
+</head>
+<body class="tpl-regnskap" data-template="regnskap">
+  <a class="skip-link" href="#main-content">Hopp til hovedinnhold</a>
+  <div class="demo-strip" role="note">Forhåndsvisning utarbeidet for <strong>Foreningsdomstolen AS</strong>. <a href="kontakt.html">Ønsker dere å gå videre med løsningen?</a></div>
+  <header class="rg-header">
+  <div class="rg-wrap rg-header-inner">
+    <a href="index.html" class="rg-brand"><span class="rg-logo-sq" aria-hidden="true">FO</span><span>Foreningsdomstolen AS</span></a>
+    <nav class="rg-nav desktop-nav" aria-label="Hovedmeny"><a href="index.html" class="nav-link">Forside</a>
+<a href="tjenester.html" class="nav-link">Tjenester</a>
+<a href="om-oss.html" class="nav-link">Om oss</a>
+<a href="kontakt.html" class="nav-link">Kontakt</a></nav>
+    <div class="header-cta-desktop"><a href="kontakt.html" class="btn rg-btn-violet">Book møte</a></div>
+    <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Åpne meny">Meny ☰</button>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobilmeny"><a href="index.html">Forside</a>
+<a href="tjenester.html">Tjenester</a>
+<a href="om-oss.html">Om oss</a>
+<a href="kontakt.html">Kontakt</a><a href="personvern.html">Personvern</a></nav>
+</header>
+  <main id="main-content">
+  <section class="subpage-hero">
+    <div class="rg-wrap">
+      <p style="text-transform:uppercase;letter-spacing:0.09em;font-weight:700;font-size:0.82rem;margin-bottom:0.5rem;">Personvern &amp; GDPR</p>
+      <h1>Personvernerklæring</h1>
+      <p>Slik behandler Foreningsdomstolen AS personopplysninger i tråd med norsk personopplysningslov og EUs personvernforordning (GDPR).</p>
+    </div>
+  </section>
+  <section style="padding:clamp(2.75rem,5vw,4.5rem) 0;">
+    <div class="rg-wrap">
+      <article class="prose-card">
+        <h2>1. Behandlingsansvarlig</h2>
+        <p>Foreningsdomstolen AS (Org.nr. 931 503 847) er behandlingsansvarlig for personopplysninger som samles inn ved kontakt og kundeforhold. Ved spørsmål kan du kontakte oss via post@foreningsdomstolen.no.</p>
+        <h2>2. Hvilke opplysninger som behandles og formål</h2>
+        <ul>
+          <li>Kontaktopplysninger du selv oppgir i skjema, e-post eller telefon (navn, telefonnummer, e-post og melding) for å besvare forespørsler og gi tilbud.</li>
+          <li>Nødvendig oppdragsinformasjon for å oppfylle avtaler og lovpålagte plikter (f.eks. bokføringsloven).</li>
+        </ul>
+        <h2>3. Informasjonskapsler (cookies) og sporing</h2>
+        <p>Denne nettsiden bruker ikke reklamecookies eller tredjeparts sporingsskript. Det lagres ingen unødvendige informasjonskapsler i nettleseren din.</p>
+        <h2>4. Lagringstid og sikkerhet</h2>
+        <p>Personopplysninger lagres kun så lenge det er nødvendig for formålet de ble samlet inn for, eller så lenge lovgivningen krever det, og slettes deretter på en sikker måte.</p>
+        <h2>5. Dine rettigheter</h2>
+        <p>Du har rett til innsyn, retting, sletting og begrensning av behandlingen av dine personopplysninger, samt rett til å klage til Datatilsynet dersom du mener reglene ikke følges.</p>
+      </article>
+    </div>
+  </section>
+</main>
+  <footer class="rg-footer">
+  <div class="rg-wrap">
+    <div class="rg-footer-grid">
+      <div>
+        <h3>Foreningsdomstolen AS</h3>
+        <p style="max-width:44ch;font-size:0.92rem;margin:0;">Juridisk rådgivning og bistand i Oslo.</p>
+      </div>
+      <div>
+        <h3>Sider</h3>
+        <div class="rg-footer-links">
+          <a href="index.html">Forside</a>
+          <a href="tjenester.html">Tjenester</a>
+          <a href="om-oss.html">Om oss</a>
+          <a href="kontakt.html">Kontakt</a>
+          <a href="personvern.html">Personvern</a>
+        </div>
+      </div>
+      <div>
+        <h3>Kontakt</h3>
+        <div class="rg-footer-links">
+          <span>Oslo</span>
+          <span>Smestadveien 1B, 0376 Oslo</span>
+          <a href="tel:+4741018080">+4741018080</a>
+          <a href="mailto:post@foreningsdomstolen.no">post@foreningsdomstolen.no</a>
+          <span>Org.nr. 931 503 847</span>
+        </div>
+      </div>
+    </div>
+    <div class="rg-footer-end">
+      <span>© Foreningsdomstolen AS</span>
+      <span><a href="personvern.html">Personvernerklæring</a></span>
+    </div>
+  </div>
+</footer>
+  <script>
+(function () {
+  var toggles = document.querySelectorAll('[data-menu-toggle]');
+  toggles.forEach(function (btn) {
+    var targetId = btn.getAttribute('aria-controls');
+    var drawer = targetId ? document.getElementById(targetId) : null;
+    if (!drawer) return;
+    btn.addEventListener('click', function () {
+      var open = drawer.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    drawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        drawer.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && drawer.classList.contains('is-open')) {
+        drawer.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }
+    });
+  });
+
+  var forms = document.querySelectorAll('form[data-demo-form]');
+  forms.forEach(function (form) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var hp = form.querySelector('input[name="website_url"]');
+      if (hp && hp.value.trim() !== '') return;
+      var submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      var box = form.querySelector('[data-form-feedback]');
+      if (box) {
+        var company = form.getAttribute('data-company') || 'bedriften';
+        box.textContent = 'Takk for henvendelsen! Dette er en interaktiv forhåndsvisning for ' + company + '. I produksjon sendes meldingen direkte til deres e-post.';
+        box.classList.add('is-visible');
+        box.setAttribute('tabindex', '-1');
+        box.focus();
+      }
+      form.reset();
+      window.setTimeout(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      }, 900);
+    });
+  });
+})();
+  </script>
+</body>
+</html>
